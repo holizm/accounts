@@ -1,5 +1,5 @@
 import test from 'node:test'
-import verify from '../../../../panel/testing/verifyRecordView.js'
+import { verifyRecordView as verify } from 'panelTests'
 
 const record = {
     name: 'Reception'

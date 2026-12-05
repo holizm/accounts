@@ -1,0 +1,11 @@
+- panel/admin/breadcrumb.jsx:1 · Existing Imports · partBreadcrumb resolves through panel composition to complexPanel/src/panel/partBreadcrumb.jsx
+- panel/admin/configureAccounts.jsx:2 · Existing Imports · appAction resolves through panel composition to complexPanel/src/panel/appActions/appAction.jsx
+
+- panel/admin/role/cardTests.js · Existing Imports · panelTests is registered by the shared test runner and exports verifyRecordView from the panel test barrel.
+- panel/admin/user/cardTests.js · Existing Imports · panelTests is registered by the shared test runner and exports verifyRecordView from the panel test barrel.
+- panel/admin/user/field.jsx · Existing Imports · accountsCommon resolves to the common barrel generated from this part’s panel/common directory.
+- panel/admin/user/itemActions.jsx · Existing Imports · accountsCommon resolves to the common barrel generated from this part’s panel/common directory.
+- panel/admin/user/list.jsx · Existing Imports · accountsCommon resolves to the common barrel generated from this part’s panel/common directory.
+- panel/admin/visibilityGrant/cardTests.js · Existing Imports · panelTests is registered by the shared test runner and exports verifyRecordView from the panel test barrel.
+- panel/common/user/permissionGroup.jsx · Existing Imports · accountsCommon resolves to the common barrel generated from this part’s panel/common directory.
+- panel/common/user/permissionsDialog.jsx · Existing Imports · accountsCommon resolves to the common barrel generated from this part’s panel/common directory.

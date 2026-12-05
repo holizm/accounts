@@ -22,6 +22,8 @@ export default () => {
             placeholder='allRecords'
             property='tenantWide'
         />
-        {!tenantWide && <RecordPicker property='item' />}
+        {
+            !tenantWide && <RecordPicker property='item' />
+        }
     </>
 }

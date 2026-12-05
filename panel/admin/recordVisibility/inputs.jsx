@@ -14,6 +14,8 @@ export default () => {
             onChange={value => setRecord(value)}
             property='selectedRecord'
         />
-        {record && <ScopeSelection record={record} />}
+        {
+            record && <ScopeSelection record={record} />
+        }
     </>
 }

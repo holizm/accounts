@@ -34,7 +34,11 @@ export default ({ record }) => {
         }, e => errorRef.current(e))
         return () => { active = false }
     }, [record])
-    if (loadedRecord !== record) return <div>{t('loading')}</div>
+    if (loadedRecord !== record) return <div>
+        {
+            t('loading')
+        }
+    </div>
     return <>
         <Hidden
             property='reviewVersion'
@@ -44,15 +48,25 @@ export default ({ record }) => {
             property='visibleTo'
             value={scopes.map(scope => scope.id)}
         />
-        <div>{t('visibleTo')}</div>
+        <div>
+            {
+                t('visibleTo')
+            }
+        </div>
         <ul>
             {scopes.map(scope => <li key={scope.id}>
-                <span>{scope.title}</span>
+                <span>
+                    {
+                        scope.title
+                    }
+                </span>
                 <button
                     onClick={() => setScopes(current => current.filter(item => item.id !== scope.id))}
                     type='button'
                 >
-                    {t('delete')}
+                    {
+                        t('delete')
+                    }
                 </button>
             </li>)}
         </ul>

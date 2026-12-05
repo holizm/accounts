@@ -4,6 +4,7 @@ import {
     httpGet,
     httpPost,
     httpPut,
+    serverError,
     warning,
 } from 'core'
 import getAdminToken from './getAdminToken.js'
@@ -21,15 +22,21 @@ const verifyRealmOnce = async params => {
         return
     }
     const url = `${baseUrl}/admin/realms/${realm}`
-    const { responseJson, ...rest } = await httpGet(url, {
+    const {
+        responseJson,
+        responseStatus,
+    } = await httpGet(url, {
         headers: {
             Authorization: `Bearer ${await getAdminToken(params)}`
         }
     })
+    if (responseStatus !== 200) {
+        warning(`Keycloak realm lookup failed for ${realm} with HTTP status ${responseStatus}`)
+        serverError('coreApiRoleAccessFailed')
+    }
     const actualRealm = responseJson?.realm
     if (actualRealm !== realm) {
         warning(`Invalid realm name. Expected ${realm}, got ${actualRealm}`)
-        warning(`Response was:`, responseJson)
         clientError('invalidRealmName')
     }
     realmValidationCache[cacheKey] = true

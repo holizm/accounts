@@ -30,11 +30,9 @@ export default async (env, url) => {
 
     const { default: loadPrivateSettings } = await import('privateSettingsLoader')
     const privateSettings = await loadPrivateSettings()
-    const clientSecrets = [
-        ...privateSettings?.[accountsClient]?.iamClientSecrets || [],
-        ...privateSettings?.iamClientSecrets || [],
-    ]
-    const tenantSettings = clientSecrets.find(entry => entry.domain === tenant.prodDomain)
+    const tenantSettings = privateSettings?.[accountsClient]?.iamClientSecrets?.find(
+        entry => entry.domain === tenant.prodDomain
+    )
     if (privateSettings.authSecret) {
         params.authSecret = privateSettings.authSecret
     }

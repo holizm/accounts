@@ -23,12 +23,7 @@ export const signIn = async params => {
     const hash = makePasswordFromOtp(otp)
     if (challenge.hash !== hash) clientError('invalidRequest')
     const tenant = getTenant(params.host)
-    const clientSecrets = [
-        ...settings.site?.iamClientSecrets || [],
-        ...settings.iamClientSecrets || [],
-        ...settings.production?.site?.iamClientSecrets || [],
-    ]
-    const tenantSettings = clientSecrets.find(item => item.domain === tenant.prodDomain)
+    const tenantSettings = settings.site?.iamClientSecrets?.find(item => item.domain === tenant.prodDomain)
     const accountsUrl = getAccountsBaseUrl(tenant)
     const url = `${accountsUrl}/realms/${tenant.realm || tenant.id}/protocol/openid-connect/token`
     const { responseJson } = await httpForm(url, {

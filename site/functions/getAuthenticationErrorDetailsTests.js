@@ -53,3 +53,26 @@ test('keeps unrelated auth errors identifiable', async context => {
     assert.equal(details.errorType, 'OtherError')
     assert.equal(details.reason, undefined)
 })
+
+test('recognizes the unauthorized-client response used by Keycloak', async context => {
+    const getAuthenticationErrorDetails = await getDetails(context)
+    const unauthorized = {
+        cause: {
+            err: {
+                error: 'unauthorized_client',
+                error_description: 'Invalid client or Invalid client credentials',
+            },
+            provider: 'keycloak',
+        },
+        type: 'CallbackRouteError',
+    }
+
+    assert.equal(getAuthenticationErrorDetails(unauthorized, params).reason, 'keycloakClientSecretMissing')
+    const withSecret = {
+        ...params,
+        iamClientSecret: 'sensitive-client-secret',
+    }
+    assert.equal(getAuthenticationErrorDetails(unauthorized, withSecret).reason, 'keycloakClientCredentialsRejected')
+    unauthorized.cause.err.error_description = 'The client cannot use this grant'
+    assert.equal(getAuthenticationErrorDetails(unauthorized, withSecret).reason, undefined)
+})

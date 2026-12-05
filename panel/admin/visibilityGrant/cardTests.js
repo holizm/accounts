@@ -2,8 +2,8 @@ import test from 'node:test'
 import { verifyRecordView as verify } from 'panelTests'
 
 const record = {
+    title: 'Selected hotel',
     userName: 'Staff member',
-    title: 'Selected hotel'
 }
 
 test('card presents the saved record fields', async () => {

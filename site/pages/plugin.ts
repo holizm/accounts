@@ -3,7 +3,9 @@ import { QwikAuth$ } from '@auth/qwik'
 import type { Provider } from '@auth/auth/providers'
 import Credentials from '@auth/qwik/providers/credentials'
 import Keycloak from '@auth/qwik/providers/keycloak'
+import logger from 'logger'
 import authorizeCredentials from 'accountsAuthorizeCredentials'
+import getAuthenticationErrorDetails from 'accountsGetAuthenticationErrorDetails'
 import getAuthenticationParameters from 'accountsGetAuthenticationParameters'
 import refreshAccessToken from 'accountsRefreshAccessToken'
 import syncSignedInUser from 'accountsSyncSignedInUser'
@@ -27,15 +29,14 @@ export const {
         siteUrl,
     } = params
 
-    const idpSignoutUrl = `${accountsUrl}/realms/${accountsRealm}/protocol/openid-connect/logout?redirect_uri=${siteUrl}`
-
     const config = {
         secret: authSecret,
         trustHost: true,
+        logger: { error: error => logger.error('Site authentication failed', getAuthenticationErrorDetails(error, params)) },
         pages: { signIn: '/accounts/sign-in' },
         events: {
             async signOut(message) {
-                await fetch(idpSignoutUrl)
+                await fetch(`${accountsUrl}/realms/${accountsRealm}/protocol/openid-connect/logout?redirect_uri=${siteUrl}`)
             },
             async signIn(message) {
                 await syncSignedInUser(message, { url })

@@ -16,3 +16,12 @@
 
 - panel/common/visibilityGrant/recordHeaders.jsx · Single Child Fragment · The shared table reads cells from the returned element’s props.children. The fragment must wrap the cell even when there is only one.
 - panel/common/visibilityGrant/recordRow.jsx · Single Child Fragment · The shared table reads cells from the returned element’s props.children. The fragment must wrap the cell even when there is only one.
+
+- panel/admin/recordVisibility/inputs.jsx · Existing Imports · react resolves in the composed panel after its declared dependencies are installed. This warning only concerns import resolution.
+- panel/admin/recordVisibility/scopeSelection.jsx · Existing Imports · react resolves in the composed panel after its declared dependencies are installed. This warning only concerns import resolution.
+- panel/admin/routes.jsx · Existing Imports · react resolves in the composed panel after its declared dependencies are installed. This warning only concerns import resolution.
+- panel/admin/user/add.jsx · Existing Imports · react resolves in the composed panel after its declared dependencies are installed. This warning only concerns import resolution.
+- panel/admin/visibilityGrant/inputs.jsx · Existing Imports · react resolves in the composed panel after its declared dependencies are installed. This warning only concerns import resolution.
+- panel/common/user/permissionInputs.jsx · Existing Imports · react resolves in the composed panel after its declared dependencies are installed. This warning only concerns import resolution.
+- panel/common/user/permissionsAction.jsx · Existing Imports · react resolves in the composed panel after its declared dependencies are installed. This warning only concerns import resolution.
+- panel/common/visibilityGrant/recordPicker.jsx · Existing Imports · react resolves in the composed panel after its declared dependencies are installed. This warning only concerns import resolution.

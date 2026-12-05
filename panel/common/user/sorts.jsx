@@ -6,7 +6,7 @@ export default [
     },
     {
         caption: 'userNameZToA',
-        property: 'username',
         direction: 'desc',
+        property: 'username',
     }
 ]

@@ -11,7 +11,10 @@ import getAccountsBaseUrl from './getAccountsBaseUrl.js'
 export default async (params, useAutomation = false) => {
     const tenant = getTenantIamConfiguration(params) || getTenant(params?.host || providers.host)
     const realm = tenant.realm
-    const secrets = settings.production?.adminApi?.iamClientSecrets || []
+    const secrets = [
+        ...settings.adminApi?.iamClientSecrets || [],
+        ...settings.production?.adminApi?.iamClientSecrets || [],
+    ]
     const tenantSettings = secrets.find(item => item.domain === tenant.prodDomain && item.realm === realm) ||
         secrets.find(item => item.domain === tenant.prodDomain && !item.realm)
     const baseUrl = getAccountsBaseUrl(tenant)

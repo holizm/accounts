@@ -5,6 +5,8 @@ import {
 } from 'form'
 import { useContactsHooksUseDefaultPersonType } from 'contacts'
 
+const descriptionForPeopleWithDisabilities = 'userName'
+
 export default personType => {
 
     const defaultPersonType = useContactsHooksUseDefaultPersonType()
@@ -32,7 +34,7 @@ export default personType => {
     return <>
         <Text
             dir='ltr'
-            placeholder='userName'
+            placeholder={descriptionForPeopleWithDisabilities}
             required
             startIcon={icons.accountCircle}
             username

@@ -31,12 +31,13 @@ export default () => {
         return () => { active = false }
     }, [currentItem?.id, term])
     const data = catalog || currentItem
+    const descriptionForPeopleWithDisabilities = t('search')
     return <div className='permissions'>
         <input
-            aria-label={t('search')}
+            aria-label={descriptionForPeopleWithDisabilities}
             className='permissionSearch'
             onChange={event => setSearch(event.target.value)}
-            placeholder={t('search')}
+            placeholder={descriptionForPeopleWithDisabilities}
             type='search'
             value={search}
         />

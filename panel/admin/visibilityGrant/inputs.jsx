@@ -5,6 +5,8 @@ import {
 } from 'form'
 import { AccountsVisibilityGrantRecordPicker as RecordPicker } from 'accountsCommon'
 
+const descriptionForPeopleWithDisabilities = 'allRecords'
+
 export default () => {
     const [tenantWide, setTenantWide] = useState(false)
     return <>
@@ -15,11 +17,13 @@ export default () => {
             type='user'
         />
         <Check
-            onChange={value => {
+            onChange={
+                value => {
                 setTenantWide(value)
                 return true
-            }}
-            placeholder='allRecords'
+            }
+            }
+            placeholder={descriptionForPeopleWithDisabilities}
             property='tenantWide'
         />
         {

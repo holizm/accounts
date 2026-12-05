@@ -1,6 +1,8 @@
 import { useScopedTranslation } from 'hooks'
 import { Select } from 'form'
 
+const descriptionForPeopleWithDisabilities = 'permission'
+
 export default ({
     apiRolesLabel,
     condition,
@@ -31,7 +33,7 @@ export default ({
         </span>
         <Select
             {...rest}
-            placeholder='permission'
+            placeholder={descriptionForPeopleWithDisabilities}
         />
     </fieldset>
 }

@@ -4,12 +4,14 @@ import {
 } from 'form'
 import { ContactsPersonField } from 'contacts'
 
+const descriptionForPeopleWithDisabilities = 'userName'
+
 export default () => {
 
     const inputs = <>
         <ContactsPersonField property='person' />
         <Text
-            placeholder='userName'
+            placeholder={descriptionForPeopleWithDisabilities}
             username
         />
     </>

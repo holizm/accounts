@@ -16,6 +16,10 @@ import getRecordTitle from './getRecordTitle'
 import headers from './recordHeaders'
 import row from './recordRow'
 
+const partDescription = { descriptionForPeopleWithDisabilities: 'part' }
+const typeDescription = { descriptionForPeopleWithDisabilities: 'type' }
+const itemDescription = { descriptionForPeopleWithDisabilities: 'item' }
+
 export default ({
     onChange,
     property,
@@ -51,39 +55,45 @@ export default ({
     return <>
         <Select
             doNotSubmit
-            onChange={value => {
+            onChange={
+                value => {
                 setPart(value)
                 setType('')
                 onChange?.('', null)
                 return true
-            }}
+            }
+            }
             options={parts}
-            placeholder='part'
+            placeholder={partDescription.descriptionForPeopleWithDisabilities}
             property={`${property}Part`}
         />
         <Select
             doNotSubmit
             key={part}
-            onChange={value => {
+            onChange={
+                value => {
                 setType(value)
                 onChange?.('', null)
                 return true
-            }}
+            }
+            }
             options={types}
-            placeholder='type'
+            placeholder={typeDescription.descriptionForPeopleWithDisabilities}
             property={`${property}Type`}
         />
-        {part && type && <Browse
+        {
+            part && type && <Browse
             display={getRecordTitle}
             headers={headers}
             key={`${part}.${type}`}
             onChange={onChange}
             part={part}
-            placeholder='item'
+            placeholder={itemDescription.descriptionForPeopleWithDisabilities}
             property={property}
             required
             row={row}
             type={type}
-        />}
+        />
+        }
     </>
 }

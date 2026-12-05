@@ -3,6 +3,8 @@ import {
     Lookup,
 } from 'list'
 
+const descriptionForPeopleWithDisabilities = 'allRecords'
+
 export default <>
     <Lookup
         part='accounts'
@@ -10,7 +12,7 @@ export default <>
         type='user'
     />
     <Boolean
-        placeholder='allRecords'
+        placeholder={descriptionForPeopleWithDisabilities}
         property='tenantWide'
     />
 </>

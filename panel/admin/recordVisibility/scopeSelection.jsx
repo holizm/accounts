@@ -54,7 +54,8 @@ export default ({ record }) => {
             }
         </div>
         <ul>
-            {scopes.map(scope => <li key={scope.id}>
+            {
+                scopes.map(scope => <li key={scope.id}>
                 <span>
                     {
                         scope.title
@@ -68,17 +69,20 @@ export default ({ record }) => {
                         t('delete')
                     }
                 </button>
-            </li>)}
+            </li>)
+            }
         </ul>
         <RecordPicker
             key={`${record}.${scopes.length}`}
-            onChange={(id, item) => {
+            onChange={
+                (id, item) => {
                 if (!id || scopes.some(scope => scope.id === id)) return
                 setScopes(current => [...current, {
                     id,
                     title: getRecordTitle(item),
                 }])
-            }}
+            }
+            }
             property='selectedScope'
         />
     </>

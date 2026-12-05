@@ -1,7 +1,9 @@
 import { Lookup } from 'list'
 
+const descriptionForPeopleWithDisabilities = 'roles'
+
 export default <Lookup
-    placeholder='roles'
+    placeholder={descriptionForPeopleWithDisabilities}
     property='role'
     type='accounts/role'
 />

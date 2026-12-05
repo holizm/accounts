@@ -1,1 +1,3 @@
-export default <th>item</th>
+export default <>
+    <th>item</th>
+</>

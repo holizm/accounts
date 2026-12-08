@@ -41,7 +41,5 @@ export default async (env, url) => {
         params.iamClientSecret = tenantSettings.secret
     }
     paramsCache[cacheKey] = params
-    console.log(privateSettings, "ssssssss")
-
     return params
 }

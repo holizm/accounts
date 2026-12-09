@@ -16,7 +16,7 @@ test('missing and expired sessions redirect to automatic account sign-in', async
         url,
     }
     const expected = {
-        location: '/accounts/sign-in/auto?providerId=keycloak&redirectTo=/dashboard/profile',
+        location: '/accounts/sign-in?redirectTo=%2Fdashboard%2Fprofile',
         status: 302,
     }
 

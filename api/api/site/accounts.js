@@ -1,3 +1,3 @@
-import { deliverOtp } from 'accountsBusiness'
+import { sendOtp } from 'accountsBusiness'
 
-export default { deliverOtpOnPost: deliverOtp }
+export default { sendOtpOnPost: sendOtp }

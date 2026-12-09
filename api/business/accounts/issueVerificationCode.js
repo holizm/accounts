@@ -5,7 +5,7 @@ import {
     createUuid,
     providers,
 } from 'core'
-import { makePasswordFromOtp } from './sendOtp.js'
+import { makePasswordFromOtp } from './makePasswordFromOtp.js'
 
 export const issueVerificationCode = async ({
     binding,

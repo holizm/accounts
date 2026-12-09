@@ -1,10 +1,8 @@
 // @ts-nocheck
 import { QwikAuth$ } from '@auth/qwik'
 import type { Provider } from '@auth/auth/providers'
-import Credentials from '@auth/qwik/providers/credentials'
 import Keycloak from '@auth/qwik/providers/keycloak'
 import logger from 'logger'
-import authorizeCredentials from 'accountsAuthorizeCredentials'
 import getAuthenticationErrorDetails from 'accountsGetAuthenticationErrorDetails'
 import getAuthenticationParameters from 'accountsGetAuthenticationParameters'
 import refreshAccessToken from 'accountsRefreshAccessToken'
@@ -43,15 +41,9 @@ export const {
             },
         },
         callbacks: {
-            async jwt({ token, account, profile, user }) {
+            async jwt({ token, account, profile }) {
                 const nowTimeStamp = Math.floor(Date.now() / 1000)
-                if (account?.provider === 'credentials') {
-                    token.access_token = user.access_token
-                    token.id_token = user.id_token
-                    token.expires_at = nowTimeStamp + user.expires_in
-                    token.refresh_token = user.refresh_token
-                    token.userUuid = user.id
-                } else if (account) {
+                if (account) {
                     token.access_token = account.access_token
                     token.id_token = account.id_token
                     token.expires_at = account.expires_at
@@ -82,15 +74,6 @@ export const {
             },
         },
         providers: [
-            Credentials({
-                credentials: {
-                    phone: {},
-                    otp: {},
-                },
-                async authorize(credentials) {
-                    return await authorizeCredentials(credentials, { url })
-                },
-            }),
             Keycloak({
                 clientId: accountsClient,
                 clientSecret: iamClientSecret as string,

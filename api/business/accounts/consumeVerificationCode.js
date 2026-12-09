@@ -4,7 +4,7 @@ import {
     getFromCache,
     providers,
 } from 'core'
-import { makePasswordFromOtp } from './sendOtp.js'
+import { makePasswordFromOtp } from './makePasswordFromOtp.js'
 
 export const consumeVerificationCode = async ({
     challenge,

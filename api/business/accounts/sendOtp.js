@@ -37,7 +37,7 @@ export default async ({ body }) => {
         ttlSeconds: 60,
         type: 'otpCooldown',
     })
-    if (!claimed) clientError('invalidRequest')
+    if (!claimed) clientError('otpResendTooSoon')
 
     if (!settings.isDeveloping) {
         await sendTextMessage({

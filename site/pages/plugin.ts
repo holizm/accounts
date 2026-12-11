@@ -5,6 +5,7 @@ import Keycloak from '@auth/qwik/providers/keycloak'
 import logger from 'logger'
 import getAuthenticationErrorDetails from 'accountsGetAuthenticationErrorDetails'
 import getAuthenticationParameters from 'accountsGetAuthenticationParameters'
+import getRefreshTokenTiming from 'accountsGetRefreshTokenTiming'
 import refreshAccessToken from 'accountsRefreshAccessToken'
 import syncSignedInUser from 'accountsSyncSignedInUser'
 
@@ -51,8 +52,22 @@ export const {
                     token.userUuid = profile.sub
                 } else {
                     if (token.expires_at && nowTimeStamp > token.expires_at) {
-                        const result = await refreshAccessToken(token, env, url)
+                        const result = await refreshAccessToken(token, env, url).catch(e => {
+                            logger.error('Site authentication failed', {
+                                host: url.hostname,
+                                reason: 'refreshRequestFailed',
+                                stage: 'tokenRefresh',
+                            })
+                            throw e
+                        })
                         if (!result.access_token) {
+                            logger.error('Site authentication failed', {
+                                host: url.hostname,
+                                reason: result.refreshError ?? 'refreshTokenResponseMissingAccessToken',
+                                refreshTokenTiming: getRefreshTokenTiming(token.refresh_token),
+                                stage: 'tokenRefresh',
+                                status: result.refreshStatus,
+                            })
                             return null
                         }
                         token.access_token = result?.access_token
